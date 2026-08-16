@@ -1,0 +1,68 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.6, pytest-8.2.0, pluggy-1.5.0
+rootdir: /ci/workspace/shopfront-e2e
+plugins: playwright-0.5.1, xdist-3.6.1
+collected 10 items
+
+Run ID: nightly-2026-08-02T02:00:09Z
+Environment: ci-staging
+Commit: b7c30de
+
+tests/test_auth.py::test_login_valid_credentials PASSED                  [ 10%]
+tests/test_auth.py::test_login_invalid_password PASSED                   [ 20%]
+tests/test_cart.py::test_add_to_cart FAILED                              [ 30%]
+tests/test_cart.py::test_remove_from_cart FAILED                         [ 40%]
+tests/test_checkout.py::test_checkout_total_calculation FAILED           [ 50%]
+tests/test_checkout.py::test_payment_gateway_timeout PASSED             [ 60%]
+tests/test_search.py::test_search_returns_results PASSED                 [ 70%]
+tests/test_profile.py::test_user_profile_update PASSED                   [ 80%]
+tests/test_orders.py::test_order_history_loads PASSED                    [ 90%]
+tests/test_inventory.py::test_inventory_sync PASSED                      [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_add_to_cart _________________________________
+
+    def test_add_to_cart():
+        page.goto("/inventory")
+>       page.click('[data-test="add-to-cart-sauce-labs-backpack"]')
+E       playwright._impl._errors.Error: locator.click: Error: strict mode violation:
+E       no element matches selector '[data-test="add-to-cart-sauce-labs-backpack"]'
+
+tests/test_cart.py:14: Error
+------------------------------ Captured log --------------------------------
+INFO  cart.page: navigated to /inventory
+WARN  cart.page: 0 elements matched '[data-test="add-to-cart-sauce-labs-backpack"]'
+INFO  cart.page: DOM contains '[data-testid="add-to-cart-sauce-labs-backpack"]' (1 match)
+
+___________________________ test_remove_from_cart ______________________________
+
+    def test_remove_from_cart():
+        add_backpack_to_cart()
+>       page.click('[data-test="remove-sauce-labs-backpack"]')
+E       playwright._impl._errors.Error: strict mode violation:
+E       no element matches selector '[data-test="remove-sauce-labs-backpack"]'
+
+tests/test_cart.py:22: Error
+------------------------------ Captured log --------------------------------
+WARN  cart.page: 0 elements matched '[data-test="remove-sauce-labs-backpack"]'
+INFO  cart.page: DOM contains '[data-testid="remove-sauce-labs-backpack"]' (1 match)
+
+_____________________ test_checkout_total_calculation __________________________
+
+    def test_checkout_total_calculation():
+        cart = add_items([("Wireless Mouse", 100.00)])
+        summary = checkout(cart, tax_rate=0.08)
+>       assert summary.total == 108.00
+E       assert 100.00 == 108.00
+E        +  where 100.00 = <OrderSummary subtotal=100.00 tax=0.00 total=100.00>.total
+
+tests/test_checkout.py:24: AssertionError
+------------------------------ Captured log --------------------------------
+INFO  checkout.service: computing summary subtotal=100.00 tax_rate=0.08
+WARN  checkout.service: tax component resolved to 0.00 (expected 8.00)
+
+=========================== short test summary info ============================
+FAILED tests/test_cart.py::test_add_to_cart
+FAILED tests/test_cart.py::test_remove_from_cart
+FAILED tests/test_checkout.py::test_checkout_total_calculation
+======================== 7 passed, 3 failed in 88.03s =========================
