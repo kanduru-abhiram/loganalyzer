@@ -1,0 +1,5 @@
+name: report_agent
+
+description: Generates QA reports.
+
+model: gemini-3.1-flash-lite

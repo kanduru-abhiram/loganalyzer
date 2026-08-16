@@ -1,0 +1,5 @@
+name: main_orchestrator
+
+description: Main QA Orchestrator
+
+model: gemini-3.1-flash-lite
